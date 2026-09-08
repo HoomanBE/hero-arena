@@ -8,7 +8,7 @@ Hero Arena is a learning project that evolves through multiple versions, with ea
 
 ## 🎮 Current Version
 
-**V3.0**
+**V4.0**
 
 ---
 
@@ -75,6 +75,39 @@ Characters had fixed damage values and a basic combat system.
 
 Characters can now equip weapons, use potions, manage inventories, and loot items from defeated enemies, creating a more complete and flexible combat system.
 
+### V4 — Interactive Turn-Based Combat & Enemy AI
+
+V4 introduces a more interactive and dynamic turn-based combat system.
+
+#### Improvements over V3:
+
+* Added a **turn-based combat system**
+* Added a player action menu with three options:
+
+  * Attack
+  * Use Potion
+  * Show Status
+* Added basic **Enemy AI**, allowing the enemy to randomly choose between attacking and using a potion
+* Moved potion usage logic into the shared `Character` class through the new `use_potion()` method
+* Improved **code reusability** by allowing both Hero and Enemy to use potions using the same method
+* Added separate `show_status()` methods for Hero and Enemy to provide clearer output
+* Added **input validation** for combat actions
+* Added the ability to check the Hero's status during combat
+* Improved the overall **game loop and combat flow**
+* Made combat more interactive by requiring the player to make a decision every turn
+* Improved the separation of responsibilities between `Character`, `Hero`, `Enemy`, `Inventory`, `Weapon`, and `Potion`
+* Made the game structure more modular and easier to expand with future combat mechanics and enemy behaviors
+
+#### V3 → V4
+
+**V3:**
+
+The game had weapons, potions, inventories, and looting, but combat followed a mostly fixed sequence.
+
+**V4:**
+
+The game now uses a **turn-based combat system** where the player chooses an action each turn, while the enemy has basic AI to decide whether to attack or use a potion.
+
 ---
 
 ## 🧠 OOP Concepts Used
@@ -89,6 +122,7 @@ Characters can now equip weapons, use potions, manage inventories, and loot item
 * Methods
 * Object Interaction
 * Separation of Responsibilities
+* Basic AI / Random Decision Making
 
 ---
 
@@ -100,7 +134,7 @@ Characters can now equip weapons, use potions, manage inventories, and loot item
 | Samurai | 30 |     70 |
 | Knight  | 80 |     20 |
 
-> In V3, character damage is primarily determined by the equipped weapon rather than only by the character class.
+> In V3 and V4, character damage is primarily determined by the equipped weapon rather than only by the character class.
 
 ---
 
@@ -118,6 +152,9 @@ Hero Arena/
 ├── V3/
 │   └── hero_arena_v3.py
 │
+├── V4/
+│   └── hero_arena_v4.py
+│
 ├── README.md
 └── .gitignore
 ```
@@ -129,7 +166,7 @@ Hero Arena/
 Make sure Python is installed, then run the latest version:
 
 ```bash
-python V3/hero_arena_v3.py
+python V4/hero_arena_v4.py
 ```
 
 ---
@@ -147,6 +184,10 @@ A major OOP refactor focused on inheritance, code reuse, cleaner class design, i
 ### V3.0
 
 Introduced a complete item and inventory system with weapons, potions, looting, weapon-based damage, and a more modular combat system.
+
+### V4.0
+
+Introduced interactive turn-based combat, player action selection, basic enemy AI, reusable potion usage, improved input validation, and a more dynamic game loop.
 
 ---
 
