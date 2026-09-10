@@ -8,7 +8,7 @@ Hero Arena is a learning project that evolves through multiple versions, with ea
 
 ## 🎮 Current Version
 
-**V4.0**
+**V5.0**
 
 ---
 
@@ -108,6 +108,43 @@ The game had weapons, potions, inventories, and looting, but combat followed a m
 
 The game now uses a **turn-based combat system** where the player chooses an action each turn, while the enemy has basic AI to decide whether to attack or use a potion.
 
+### V5 — Item Abstraction & Factory Pattern
+
+V5 introduces a more advanced object-oriented design with item abstraction, polymorphism, and the Factory Pattern.
+
+#### Improvements over V4:
+
+* Added a base **`Item`** class for common item properties
+* Made `Weapon` and `Potion` inherit from the `Item` class
+* Introduced the **Factory Pattern** with `WeaponFactory` and `PotionFactory`
+* Separated individual weapons into their own classes:
+
+  * `Sword`
+  * `Spear`
+  * `Bow`
+* Separated individual potions into their own classes:
+
+  * `Swallow`
+  * `Shrike`
+  * `Blizzard`
+* Added **polymorphic weapon behavior** through the `attack_effect()` method
+* Each weapon now has its own attack effect without changing the main `Character.attack()` method
+* Moved potion effects into the `Potion.use()` method, improving separation of responsibilities
+* Improved **encapsulation and class responsibilities**
+* Reduced direct dependencies between `HeroArena` and concrete weapon/potion classes
+* Improved code reusability and maintainability
+* Made the project easier to extend with new weapons, potions, and item types
+
+#### V4 → V5
+
+**V4:**
+
+The game had weapons and potions, but their creation and behavior were more directly handled by the game and character classes.
+
+**V5:**
+
+The project now uses **Inheritance, Polymorphism, Composition, and the Factory Pattern** to create a more modular and scalable object-oriented architecture.
+
 ---
 
 ## 🧠 OOP Concepts Used
@@ -115,13 +152,15 @@ The game now uses a **turn-based combat system** where the player chooses an act
 * Classes and Objects
 * Inheritance
 * Composition
-* Code Reusability
+* Polymorphism
 * Encapsulation
+* Code Reusability
 * Dictionaries
 * Exception Handling
 * Methods
 * Object Interaction
 * Separation of Responsibilities
+* Factory Pattern
 * Basic AI / Random Decision Making
 
 ---
@@ -134,7 +173,7 @@ The game now uses a **turn-based combat system** where the player chooses an act
 | Samurai | 30 |     70 |
 | Knight  | 80 |     20 |
 
-> In V3 and V4, character damage is primarily determined by the equipped weapon rather than only by the character class.
+> In V3, V4, and V5, character damage is primarily determined by the equipped weapon rather than only by the character class.
 
 ---
 
@@ -155,6 +194,9 @@ Hero Arena/
 ├── V4/
 │   └── hero_arena_v4.py
 │
+├── V5/
+│   └── hero_arena_v5.py
+│
 ├── README.md
 └── .gitignore
 ```
@@ -166,7 +208,7 @@ Hero Arena/
 Make sure Python is installed, then run the latest version:
 
 ```bash
-python V4/hero_arena_v4.py
+python V5/hero_arena_v5.py
 ```
 
 ---
@@ -188,6 +230,10 @@ Introduced a complete item and inventory system with weapons, potions, looting, 
 ### V4.0
 
 Introduced interactive turn-based combat, player action selection, basic enemy AI, reusable potion usage, improved input validation, and a more dynamic game loop.
+
+### V5.0
+
+Introduced item abstraction, polymorphism, individual weapon and potion classes, and the Factory Pattern for a more modular and scalable OOP architecture.
 
 ---
 
